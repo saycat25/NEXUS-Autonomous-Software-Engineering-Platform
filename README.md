@@ -2,6 +2,8 @@
 
 **Local-first autonomous software engineering foundation powered by Python and DeepSeek.**
 
+[English](README.md) | [Português (Brasil)](README.pt-BR.md)
+
 NEXUS is being developed as a controlled software-engineering system: it will inspect repositories, plan changes, implement patches in isolated workspaces, validate them and prepare reviewable GitHub pull requests. The model proposes; deterministic services enforce permissions and execute approved operations.
 
 > **Current status: Milestone 0.1.** This repository contains the API foundation, read-only Python repository scanner, DeepSeek gateway, local development dependencies and automated quality checks. It is not yet an autonomous coding agent and does not execute repository code.
