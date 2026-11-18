@@ -1,5 +1,6 @@
 """NEXUS HTTP API. Bind to localhost until authentication is implemented."""
 
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
@@ -24,7 +25,7 @@ class HealthResponse(BaseModel):
 
 
 @asynccontextmanager
-async def lifespan(_: FastAPI):
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     get_settings()
     yield
 
