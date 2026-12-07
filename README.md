@@ -11,7 +11,10 @@ NEXUS is being developed as a controlled software-engineering system: it will in
 ## Current capabilities
 
 - FastAPI health endpoint.
+- Workspace listing endpoint that does not follow symlinks.
 - Workspace-bounded repository scan endpoint.
+- Responsive local web dashboard for selecting and scanning projects in a browser.
+- Installable CLI with `nexus doctor`, `nexus workspaces` and `nexus scan` commands.
 - Python AST extraction for classes, functions, parent relationships and imports.
 - File-count and file-size limits; symlink and common generated-directory exclusions.
 - DeepSeek text completion and JSON-mode response validation through one gateway.
@@ -45,9 +48,21 @@ docker compose -f infra/docker-compose.yml up -d
 uv run uvicorn nexus.api.main:app --app-dir src --host 127.0.0.1 --port 8000 --reload
 ```
 
+Local dashboard: http://127.0.0.1:8000/
+
 API documentation: http://127.0.0.1:8000/docs
 
 Health check: http://127.0.0.1:8000/health
+
+Use the CLI for environment checks and repository analysis:
+
+```bash
+uv run nexus doctor
+uv run nexus workspaces
+uv run nexus scan my-python-project
+```
+
+`doctor` checks the local environment without printing credentials; `workspaces` lists available project folders; `scan` prints static-analysis metadata as JSON.
 
 Place a repository inside `workspaces/`, then scan it:
 
@@ -83,4 +98,4 @@ The current API has no user authentication and is intended for localhost only. D
 
 ## License
 
-All rights reserved. This repository is private; no license granting public reuse is included yet.
+All rights reserved. This repository is public, but no license granting reuse is included.
