@@ -13,7 +13,10 @@ O modelo de IA propõe soluções; serviços determinísticos controlam permiss�
 ## Funcionalidades atuais
 
 - Endpoint de verificação de saúde da API com FastAPI.
+- Endpoint para listar os projetos existentes no workspace, sem seguir links simbólicos.
 - Endpoint de análise de repositórios limitado ao diretório de workspaces.
+- Painel web local e responsivo para selecionar e analisar projetos pelo navegador.
+- CLI instalável com os comandos `nexus doctor`, `nexus workspaces` e `nexus scan`.
 - Extração via AST do Python de classes, funções, relações de herança e imports.
 - Limites de quantidade e tamanho de arquivos.
 - Proteções contra escape de diretório por caminhos e links simbólicos.
@@ -76,10 +79,23 @@ docker compose -f infra/docker-compose.yml up -d
 uv run uvicorn nexus.api.main:app --app-dir src --host 127.0.0.1 --port 8000 --reload
 ```
 
-A documentação interativa da API ficará disponível em:
+A interface e a documentação ficarão disponíveis em:
 
+- **Painel NEXUS:** http://127.0.0.1:8000/
 - Swagger: http://127.0.0.1:8000/docs
 - Verificação de saúde: http://127.0.0.1:8000/health
+
+## Ferramentas de terminal
+
+Depois de instalar as dependências, use:
+
+```bash
+uv run nexus doctor
+uv run nexus workspaces
+uv run nexus scan meu-projeto-python
+```
+
+O comando `doctor` verifica o ambiente sem revelar credenciais; `workspaces` lista as pastas disponíveis; `scan` imprime os metadados da análise em JSON.
 
 ## Analisar um repositório
 
@@ -127,4 +143,4 @@ O Marco 0.1 estabelece a fundação. A evolução planejada inclui indexação e
 
 ## Licença
 
-Todos os direitos reservados. Este repositório é privado e, no momento, não inclui uma licença que conceda permissão de reutilização pública.
+Todos os direitos reservados. Este repositório é público, mas não inclui uma licença que conceda permissão de reutilização.
