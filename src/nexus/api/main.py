@@ -1,4 +1,4 @@
-""""NEXUS HTTP API. Bind to localhost until authentication is implemented."""
+"""NEXUS HTTP API. Bind to localhost until authentication is implemented."""
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
