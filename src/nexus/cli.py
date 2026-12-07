@@ -44,7 +44,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor", help="Verifica o ambiente local do NEXUS.")
     commands.add_parser("workspaces", help="Lista os projetos disponíveis para análise.")
-    scan_parser = commands.add_parser("scan", help="Analisa estaticamente um projeto do workspace.")
+    scan_parser = commands.add_parser(
+        "scan",
+        help="Analisa estaticamente um projeto do workspace.",
+    )
     scan_parser.add_argument("path", help="Nome ou caminho relativo dentro do workspace.")
     args = parser.parse_args(argv)
 
@@ -52,7 +55,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     root = settings.workspace_root
 
     if args.command == "doctor":
-        api_key = settings.deepseek_api_key.get_secret_value().strip() if settings.deepseek_api_key else ""
+        api_key = ""
+        if settings.deepseek_api_key:
+            api_key = settings.deepseek_api_key.get_secret_value().strip()
         checks = {
             "python_supported": (3, 12) <= sys.version_info[:2] < (3, 14),
             "workspace_exists": root.is_dir(),
