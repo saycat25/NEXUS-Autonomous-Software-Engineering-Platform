@@ -17,6 +17,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Install dependencies
         run: uv sync --group dev
       - name: Lint
@@ -25,3 +28,5 @@ jobs:
         run: uv run pytest -q
       - name: Type check
         run: uv run mypy src/nexus
+      - name: JavaScript syntax
+        run: node --check src/nexus/web/app.js
