@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1b">
+  <meta name="description" content="Painel local de análise estática de repositórios do NEXUS.">
+  <title>NEXUS — Workspace Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="NEXUS início">
+        <span class="brand-mark">N</span>
+        <span><strong>NEXUS</strong><small>WORKSPACE STUDIO</small></span>
+      </a>
+      <div class="connection"><span class="pulse" id="health-dot"></span><span id="health-label">Verificando API…</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ENGENHARIA LOCAL · ANÁLISE SOMENTE LEITURA</div>
+        <h1>Entenda seus projetos.<br><span>Encontre a estrutura.</span></h1>
+        <p class="hero-copy">Selecione um projeto dentro da pasta de trabalho e deixe o NEXUS mapear arquivos Python, funções, classes e imports — sem executar o código analisado.</p>
+      </section>
+
+      <section class="workspace-card" aria-labelledby="scan-title">
+        <div class="card-heading">
+          <div><span class="section-kicker">01 / WORKSPACE</span><h2 id="scan-title">Escolha um projeto</h2></div>
+          <span class="read-only"><span>⌁</span> READ ONLY</span>
+        </div>
+        <form id="scan-form">
+          <label for="workspace-select">Projeto disponível</label>
+          <div class="input-row">
+            <select id="workspace-select" required>
+              <option value="">Carregando projetos…</option>
+            </select>
+            <button id="scan-button" type="submit"><span class="button-label">Analisar projeto</span><span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <p class="helper" id="workspace-help">Os projetos devem estar dentro do diretório configurado em NEXUS_WORKSPACE_ROOT.</p>
+        <div class="notice"><span class="notice-icon">i</span><p>O scanner faz leitura estática limitada. Ele não importa, executa nem modifica arquivos do projeto.</p></div>
+      </section>
+
+      <section class="results" id="results-section" hidden aria-live="polite">
+        <div class="results-heading"><div><span class="section-kicker">02 / RESULTADO</span><h2 id="result-title">Análise concluída</h2></div><span class="status-chip" id="scan-status">CONCLUÍDO</span></div>
+        <div class="metric-grid" id="metric-grid"></div>
+        <div class="file-panel">
+          <div class="file-panel-heading"><div><h3>Arquivos Python</h3><p id="file-caption">Símbolos identificados pelo parser AST</p></div><input id="file-filter" type="search" placeholder="Filtrar arquivos…" aria-label="Filtrar arquivos"></div>
+          <ul class="file-list" id="file-list"></ul>
+          <p class="empty-state" id="file-empty" hidden>Nenhum arquivo corresponde à busca.</p>
+        </div>
+      </section>
+
+      <section class="empty-workspace" id="empty-workspace" hidden>
+        <span class="empty-icon">⌂</span><h2>Seu workspace está vazio</h2><p>Adicione uma pasta de projeto ao diretório de workspaces e atualize esta página.</p>
+        <button class="secondary-button" id="reload-button" type="button">Atualizar lista</button>
+      </section>
+      <div class="toast" id="toast" role="status" hidden></div>
+    </main>
+
+    <footer><span>NEXUS <b>•</b> LOCAL-FIRST</span><span>Feito para análise cuidadosa, não execução automática.</span></footer>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
