@@ -1,12 +1,14 @@
 # NEXUS engineering roadmap
 
 ## Milestone 0.1 — Local foundation (current)
-- FastAPI health and repository scan endpoints.
+- FastAPI health, workspace listing and repository scan endpoints.
+- Responsive local dashboard for selecting a workspace and viewing scan results.
+- CLI commands: `nexus doctor`, `nexus workspaces` and `nexus scan`.
 - Workspace-bounded, read-only Python scanner.
 - AST symbols, parent relationships and import metadata.
 - Central DeepSeek adapter with text and schema-validated JSON operations.
 - Local PostgreSQL, Redis and MinIO development services.
-- CI for lint, tests and static typing.
+- CI for Python lint, tests, static typing and JavaScript syntax.
 
 ## Milestone 0.2 — Repository intelligence
 - Tree-sitter parsers and language adapters.
